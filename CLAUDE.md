@@ -1,12 +1,13 @@
-# Project: Volcanic heat melting an ice cap (GPGN 436/536 final project)
-Goal: a Python app that solves a 1D heat-conduction Stefan problem (ice melting from a hot base) with the enthalpy method on a fixed grid, with a Panel user interface.
+# Project: Groundwater flow under a hilly water table with a drought scenario (GPGN 436/536 final project)
+Goal: a 2D (x, z) vertical cross-section of steady groundwater flow in a mountain aquifer. Solve Laplace's equation for hydraulic head (elliptic PDE) with finite differences and an iterative solver that I implement myself. The user sets water-table shape, aquifer depth, hydraulic conductivity, and a drought severity. The app shows head contours, flow vectors, and spring discharge.
 
 Rules:
-- Always run Python and pip as .venv/bin/python and .venv/bin/python -m pip. The shell's default python is Anaconda and must not be used. Never run conda commands.
-- Keep simulation code in model/solver.py with NO imports from panel, holoviews, or any UI library. It must run on its own from a script or notebook.
-- Keep all interface code in app.py. It only imports and calls model/solver.py.
-- Use SI units everywhere. Every plot axis and slider needs a physical unit label.
-- verification.ipynb must import model/solver.py. Never write a second solver for verification.
-- Comment the solver heavily. Each major block should say which term of the PDE it implements.
+- Always run Python and pip as .venv/bin/python and .venv/bin/python -m pip. Never run conda commands.
+- Keep simulation code in model/solver.py with NO UI imports. Keep interface code in app.py.
+- The app must run in the browser via Pyodide. Use only numpy and matplotlib in the main solver. scipy may be used only for cross-checks. No numba, multiprocessing, or network calls.
+- Deploy with panel convert --to pyodide-worker and a GitHub Actions workflow to GitHub Pages.
+- Use SI units. Label every plot axis and slider with units.
+- verification.ipynb must import model/solver.py. Never write a second solver.
+- Comment the solver heavily. Say which term of the PDE each block implements.
 - Commit after each completed step with a clear message.
-- Prefer simple, readable code over clever code. The student must be able to explain every line.
+- Prefer simple, readable code. I must be able to explain every line.
