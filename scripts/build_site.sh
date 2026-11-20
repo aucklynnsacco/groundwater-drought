@@ -24,4 +24,8 @@ WHEEL=$(cd "$OUT" && ls groundwater_model-*.whl)
 
 # 3. GitHub Pages serves index.html at the site root.
 cp "$OUT/app.html" "$OUT/index.html"
+
+# 4. Static files the page loads directly (the locator map from
+#    scripts/make_locator_map.py).
+cp -r assets "$OUT/assets"
 echo "Built $OUT/ (serve with: $PY -m http.server -d $OUT 8000)"
