@@ -1,0 +1,13 @@
+# Packages model/ as a wheel so the browser (Pyodide) build can install it.
+# panel convert does not bundle local modules on its own.
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "groundwater-model"
+version = "0.1.0"
+dependencies = ["numpy"]
+
+[tool.setuptools]
+packages = ["model"]

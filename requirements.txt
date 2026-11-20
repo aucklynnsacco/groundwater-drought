@@ -1,5 +1,8 @@
 numpy
 matplotlib
+# Pinned: panel convert writes this version's wheel URLs into the browser build.
+# 1.4.5 is the newest Panel that installs on the local Python 3.9 .venv.
+panel==1.4.5
 nbconvert
 nbformat
 ipykernel
