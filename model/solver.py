@@ -72,7 +72,8 @@ class Result:
     head: np.ndarray             # hydraulic head h [m]
     qx: np.ndarray               # horizontal Darcy flux [m/s], + to the right
     qz: np.ndarray               # vertical Darcy flux [m/s], + upward
-    top_head: np.ndarray         # water-table head used on the top boundary [m]
+    stream_function: np.ndarray  # stream function psi [m^2/s]; contours are flow paths
+    top_head: np.ndarray        # water-table head used on the top boundary [m]
     top_qz: np.ndarray           # vertical flux through the water table [m/s], + out
     spring_mask: np.ndarray      # True where water leaves the ground (qz > 0 at top)
     spring_discharge: float      # total outflow at the springs [m^2/s] (= m^3/s per m)
@@ -233,6 +234,17 @@ def solve(L=2000.0, D=300.0, b=2800.0, A=40.0, n=4, K=1e-5,
     qx = -K * dh_dx
     qz = -K * dh_dz
 
+    # --- Stream function psi: flow paths ------------------------------------
+    # For steady flow with no sources, the flux can be written as
+    #     qx = d(psi)/dz,   qz = -d(psi)/dx,
+    # which satisfies dqx/dx + dqz/dz = 0 automatically. Lines of constant
+    # psi are flow paths, and the difference in psi between two lines is the
+    # flow between them [m^2/s]. The bedrock is a flow path (no flow crosses
+    # it), so psi = 0 there; integrate qx upward with the trapezoid rule.
+    psi = np.zeros_like(h)
+    for i in range(1, nz):
+        psi[i] = psi[i - 1] + 0.5 * (qx[i] + qx[i - 1]) * dz
+
     # --- Spring discharge -----------------------------------------------------
     # Water leaves the aquifer where the flux through the water table points
     # up (qz > 0): those are the springs. Where it points down, recharge
@@ -250,7 +262,7 @@ def solve(L=2000.0, D=300.0, b=2800.0, A=40.0, n=4, K=1e-5,
     n_flow_cells = int(np.count_nonzero(np.diff(signs)))
 
     return Result(
-        x=x, z=z, head=h, qx=qx, qz=qz,
+        x=x, z=z, head=h, qx=qx, qz=qz, stream_function=psi,
         top_head=top_head, top_qz=top_qz, spring_mask=spring_mask,
         spring_discharge=float(spring_discharge),
         recharge_inflow=float(recharge_inflow),
