@@ -1,9 +1,17 @@
+# Install with:  .venv/bin/python -m pip install -r requirements.txt
+# Also installed by .github/workflows/deploy.yml to build the GitHub Pages site.
+
+# --- Model (model/solver.py) -----------------------------------------------
 numpy
 matplotlib
+
+# --- App (app.py) and the browser build ------------------------------------
 # Pinned: panel convert writes this version's wheel URLs into the browser build.
 # 1.4.5 is the newest Panel that installs on the local Python 3.9 .venv.
 panel==1.4.5
-nbconvert
+
+# --- Verification and tests ------------------------------------------------
+nbconvert   # runs verification.ipynb from the command line
 nbformat
-ipykernel
-pytest
+ipykernel   # Python kernel the notebook runs on
+pytest      # tests/
