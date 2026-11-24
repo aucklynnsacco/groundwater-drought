@@ -140,7 +140,7 @@ def optimal_omega(nx, nz, dx, dz):
 
 def solve(L=2000.0, D=300.0, b=2800.0, A=40.0, n=4, K=1e-5,
           drought_severity=0.0, nx=101, nz=41,
-          tol=1e-8, max_iter=20000, omega=None):
+          tol=1e-8, max_iter=20000, omega=None, initial_head=None):
     """Solve for steady head, Darcy flux, and spring discharge.
 
     Domain size
@@ -159,6 +159,8 @@ def solve(L=2000.0, D=300.0, b=2800.0, A=40.0, n=4, K=1e-5,
         tol      : stop when the residual falls to tol times its starting value [-]
         max_iter : give up after this many iterations [-]
         omega    : over-relaxation factor; None picks the optimal value [-]
+        initial_head : starting guess for the head below the top row [m];
+                       None uses the current mean water-table elevation
     """
     if not 0.0 <= drought_severity <= 1.0:
         raise ValueError("drought_severity must be between 0 and 1")
@@ -179,8 +181,11 @@ def solve(L=2000.0, D=300.0, b=2800.0, A=40.0, n=4, K=1e-5,
     # --- Top boundary condition (Dirichlet): head fixed at the water table ---
     top_head = water_table_head(x, b_now, A_now, n, L)
 
-    # Initial guess: the mean water-table head everywhere, then the fixed top row.
-    h = np.full((nz, nx), b_now)
+    # Initial guess: the mean water-table head everywhere (unless the caller
+    # gives one), then the fixed top row.
+    if initial_head is None:
+        initial_head = b_now
+    h = np.full((nz, nx), float(initial_head))
     h[-1, :] = top_head
 
     # --- Red-black ordering ------------------------------------------------
