@@ -75,7 +75,7 @@ These came from my prompts or my files:
     -   Purple is low, about 2760 m, at the valleys.
     -   The default is 2800 m, plus or minus the 40 m hill height.
   - The white lines and arrows are the waters path, the lines crowd together near the springs which shows the flow concentrating there.
-  - The blue line is the water table
+  - The white line is the water table
   - The thick orange colored lines mark the springs. Water doesn't leave at a single point. It leaves across a wide zone, and the dot marks the middle.
   - The grey area is bedrock, no water crosses it.
   - Under drought, a tan layer and a green line appear. The tan layer is soil above the lowered water table that isn't full of water, and the green line is the ground surface.
