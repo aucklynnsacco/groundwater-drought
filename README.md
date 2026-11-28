@@ -2,7 +2,7 @@
 
 GPGN 436/536 final project. A browser app that solves steady 2D groundwater flow in a vertical cross-section beneath a hilly water table and shows how spring discharge responds when drought lowers the water table.
 
-**Live app:** [https://aucklynnsacco.github.io/ice-cap-melt/](https://aucklynnsacco.github.io/groundwater-drought/)
+**Live app:** [https://aucklynnsacco.github.io/groundwater-drought/](https://aucklynnsacco.github.io/groundwater-drought/)
 
 The app runs entirely in the browser (Python compiled to WebAssembly with Pyodide), so the first load takes 20–30 s while Python starts. After that, each slider change re-runs the solver in well under a second.
 
