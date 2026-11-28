@@ -80,7 +80,6 @@ The app (`app.py`) calls `solve()` once per slider change and draws head contour
     verification.ipynb            analytic comparison, grid refinement, tolerance study
     tests/test_basic.py           pytest sanity checks
     scripts/build_site.sh         builds the Pyodide site into site/
-    scripts/make_locator_map.py   draws assets/locator_map.svg
     .github/workflows/deploy.yml  builds and deploys to GitHub Pages on every push to main
     archive/ice-cap/              earlier ice-cap melting project, kept for reference
 
@@ -103,7 +102,7 @@ To open the notebook interactively, also install JupyterLab (`.venv/bin/python -
 
 Run the app locally with a Python server:
 
-    .venv/bin/python -m panel serve app.py --static-dirs assets=./assets --show
+    .venv/bin/python -m panel serve app.py --show
 
 Build and test the browser version exactly as it is deployed:
 
@@ -111,10 +110,6 @@ Build and test the browser version exactly as it is deployed:
     .venv/bin/python -m http.server -d site 8000      # then open http://localhost:8000
 
 Deploy by pushing to `main`. The GitHub Actions workflow rebuilds `site/` and publishes it to GitHub Pages.
-
-Regenerate the locator map after editing the cross-section location in the script:
-
-    .venv/bin/python scripts/make_locator_map.py
 
 ## Example
 

@@ -29,7 +29,6 @@ These came from me, in my prompts or my files:
   - which pytest cases to write
   - the seven parts of the verification notebook
   - the app layout, title and sliders
-  - the locator map made by a script, with no downloaded data
   - the deployment target (GitHub Pages via Pyodide)
 - Approving the AI's plans and choices before they were built on.
 
@@ -44,7 +43,6 @@ These came from me, in my prompts or my files:
 | `verification.ipynb` | Derived and stated the analytic Tóth solution. Wrote and ran the comparisons, grid-refinement and tolerance studies, and drafted the discussion text from the computed results. |
 | `app.py` | Wrote the Panel interface, the geology-style matplotlib figure, the number cards and the "About the physics" text. Wired them to the solver. |
 | Build and deploy | Wrote `pyproject.toml`, `scripts/build_site.sh` and `.github/workflows/deploy.yml`. Pinned the Panel version. Tested the built site in Chrome. |
-| `scripts/make_locator_map.py` | Wrote the script. The cross-section location on the map is a placeholder the AI chose. |
 | `README.md`, `requirements.txt`, this file | Drafted. |
 
 ## How the AI's output was checked

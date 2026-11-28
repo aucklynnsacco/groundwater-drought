@@ -60,13 +60,6 @@ severity = pn.widgets.IntSlider(
     disabled=pn.bind(lambda s: s == "Normal", scenario),
 )
 
-# Locator map, made by scripts/make_locator_map.py. scripts/build_site.sh
-# copies assets/ into the site, and the browser loads it from there.
-locator_map = pn.pane.HTML(
-    '<img src="assets/locator_map.svg" alt="Colorado locator map" style="width:100%">',
-    sizing_mode="stretch_width",
-)
-
 
 # ---------------------------------------------------------------------------
 # Running the model
@@ -332,8 +325,6 @@ pn.template.FastListTemplate(
         depth, conductivity, mean_elevation, amplitude,
         "### Scenario",
         scenario, severity,
-        "### Location",
-        locator_map,
     ],
     main=[
         pn.pane.Markdown(
