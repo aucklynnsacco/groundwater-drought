@@ -22,9 +22,11 @@ TEXT = "#d9d9d9"
 UNSATURATED = "#c8a46e"  # dry sediment above the water table (tan)
 BEDROCK = "#4a4a4a"      # impermeable base (grey)
 GROUND_LINE = "#6b8f3a"  # vegetated ground surface (green)
-WATER = "#3fa9f5"        # water table and springs (blue)
+WATER = "#3fa9f5"        # accent color of the page (blue)
+WATER_TABLE = "white"    # water-table line, visible over every head color
+SPRING = "#ff9f1c"       # spring discharge zones and markers (orange)
 HEAD_CMAP = "viridis"    # filled head contours
-FLOW_LINES = "white"     # streamlines and flow arrows
+FLOW_LINES = "#c8c8c8"   # streamlines and flow arrows (light grey)
 
 # ---------------------------------------------------------------------------
 # Sidebar widgets (every slider name carries its unit)
@@ -125,14 +127,20 @@ def plot_section(D, K, b, A, scen, sev):
     ax.fill_between(x, bedrock_bottom, z_base, color=BEDROCK, hatch="//",
                     edgecolor="#5e5e5e", lw=0, label="Impermeable bedrock")
 
+    # Unsaturated zone and ground surface. In the Normal view the water table
+    # is the ground, so there is nothing to show; draw them (and so list them
+    # in the legend) only where the water table has dropped below the ground.
+    water_level = np.full_like(x, z_base) if res is None else res.top_head
+    if np.max(ground - water_level) > 0.01:  # more than 1 cm anywhere
+        ax.fill_between(x, water_level, ground, color=UNSATURATED, label="Unsaturated zone")
+        ax.plot(x, ground, color=GROUND_LINE, lw=2.5, label="Ground surface", zorder=3)
+
     if res is None:
-        ax.fill_between(x, z_base, ground, color=UNSATURATED, label="Unsaturated zone")
         ax.text(L / 2, z_base + 0.5 * (ground.max() - z_base),
                 "Water table has fallen below the bedrock:\nthe aquifer and springs are dry",
                 ha="center", va="center", color=TEXT, fontsize=13)
     else:
         wt = res.top_head
-        ax.fill_between(x, wt, ground, color=UNSATURATED, label="Unsaturated zone")
 
         # The solver works on a rectangle whose top is the mean water table
         # (Toth's approximation). For display, stretch each column so its
@@ -164,8 +172,8 @@ def plot_section(D, K, b, A, scen, sev):
         if psi_max > 0.0:
             levels = np.linspace(-psi_max, psi_max, 18)[1:-1]
             ax.contour(X, Z_plot, psi, levels=levels, colors=FLOW_LINES,
-                       linewidths=0.8, linestyles="solid", alpha=0.7)
-            ax.plot([], [], color=FLOW_LINES, lw=0.8, label="Flow path")
+                       linewidths=0.6, linestyles="solid", alpha=0.6)
+            ax.plot([], [], color=FLOW_LINES, lw=0.6, label="Flow path")
 
             # Arrows show flow direction on a sparse set of nodes
             step_x, step_z = NX // 16, NZ // 6
@@ -174,24 +182,22 @@ def plot_section(D, K, b, A, scen, sev):
             speed[speed == 0.0] = 1.0
             ax.quiver(X[sel], Z_plot[sel], res.qx[sel] / speed, res.qz[sel] / speed,
                       angles="xy", pivot="mid", color=FLOW_LINES, scale=40,
-                      width=0.0025, headwidth=4, alpha=0.9)
+                      width=0.0025, headwidth=4, alpha=0.8)
 
-        # Water table on top of the colored aquifer
-        ax.plot(x, wt, color=WATER, lw=2.0, label="Water table", zorder=4)
+        # Water table: thin white line on top of the colored aquifer
+        ax.plot(x, wt, color=WATER_TABLE, lw=1.4, label="Water table", zorder=4)
 
         # Springs: where the computed Darcy flux points up out of the top
         for i, (i0, i1) in enumerate(spring_zones(res.spring_mask)):
-            ax.plot(x[i0:i1 + 1], wt[i0:i1 + 1], color=WATER, lw=7, alpha=0.85,
+            ax.plot(x[i0:i1 + 1], wt[i0:i1 + 1], color=SPRING, lw=6, alpha=0.9,
                     solid_capstyle="round", zorder=5,
                     label="Spring discharge zone" if i == 0 else None)
             i_peak = i0 + np.argmax(res.top_qz[i0:i1 + 1])  # strongest outflow
-            ax.plot(x[i_peak], wt[i_peak], "o", ms=11, color=WATER, mec="white",
+            ax.plot(x[i_peak], wt[i_peak], "o", ms=11, color=SPRING, mec=BACKGROUND,
                     mew=1.5, zorder=6)
             ax.annotate("spring", (x[i_peak], wt[i_peak]), xytext=(0, 14),
                         textcoords="offset points", ha="center", color=TEXT,
                         fontsize=10)
-
-    ax.plot(x, ground, color=GROUND_LINE, lw=2.5, label="Ground surface", zorder=3)
 
     ax.set_xlim(0.0, L)
     ax.set_ylim(bedrock_bottom, ground.max() + 0.1 * (ground.max() - bedrock_bottom))
